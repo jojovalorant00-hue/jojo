@@ -99,7 +99,7 @@ export const SENSITIVITY_PROFILE: SensitivityProfile = {
   inGameSens: '0.175',
   edpi: 140,
   pollingRate: '1000 Hz',
-  crosshairCode: '0;P;c;5;h;0;f;0;0l;3;0o;2;0a;1;0f;0;1b;0',
+  crosshairCode: '0;P;d;1;f;0;0t;4;0l;1;0o;0;0a;1;0f;0;1b;0',
 };
 
 export const DISCORD_HANDLE = 'jojoofkn';
