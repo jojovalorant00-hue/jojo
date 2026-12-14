@@ -90,7 +90,10 @@ export function AimTrainerHero() {
 
       {mode === 'profile' ? (
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center py-6">
-          <div className="relative h-48 w-48 overflow-hidden rounded-xl border-2 border-[#0284C7]/70 dark:border-[#00F0FF]/60 bg-slate-100 dark:bg-[#06050B] neon-pink-glow">
+          <div
+            data-bunny-ledge="pfp"
+            className="relative h-48 w-48 overflow-hidden rounded-xl border-2 border-[#0284C7]/70 dark:border-[#00F0FF]/60 bg-slate-100 dark:bg-[#06050B] neon-pink-glow"
+          >
             <img
               src="/assets/aistudio/______________f6d2f89f.jpg"
               alt="JOJO arcade profile picture"

@@ -277,12 +277,14 @@ export default function App() {
               <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
                 <a
                   href="#games"
+                  data-bunny-ledge="explore-games"
                   className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#DB2777] dark:bg-[#D8146B] px-5 sm:px-6 py-2.5 font-display text-xs font-bold text-white neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#B80F59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
                 >
                   Explore Games
                 </a>
                 <a
                   href="#gear"
+                  data-bunny-ledge="view-setup"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-sky-300 dark:border-[#00F0FF]/40 px-4 sm:px-5 py-2.5 font-display text-xs text-[#0369A1] dark:text-[#00F0FF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#00F0FF]/10"
                 >
                   View Setup
