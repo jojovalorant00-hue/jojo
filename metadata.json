@@ -1,0 +1,6 @@
+{
+  "name": "JOJO — Personal Gaming Hub",
+  "description": "Personal gaming showcase, game rotation, highlight clips, and gear loadout for JOJO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

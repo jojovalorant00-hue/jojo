@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Silkscreen", ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F5FA;
+    color: #0F172A;
+  }
+
+  html.dark {
+    background-color: #06050B;
+    color: #F4F4F8;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.arcade-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(219, 39, 119, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .arcade-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 42, 133, 0.05) 1px, transparent 1px);
+}
+
+.neon-pink-glow {
+  box-shadow: 0 12px 28px -10px rgba(219, 39, 119, 0.24);
+}
+
+.dark .neon-pink-glow {
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.42), inset 0 0 12px rgba(255, 42, 133, 0.16);
+}
+
+.neon-cyan-glow {
+  box-shadow: 0 12px 28px -10px rgba(2, 132, 199, 0.2);
+}
+
+.dark .neon-cyan-glow {
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.1);
+}
+
+.dark .neon-text-pink {
+  text-shadow: 0 0 14px rgba(255, 42, 133, 0.55);
+}
+
+.dark .neon-text-cyan {
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+}
+
+html.arcade-crosshair-cursor,
+html.arcade-crosshair-cursor * {
+  cursor: none !important;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bunny-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
