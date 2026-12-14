@@ -14,6 +14,8 @@ import { AimTrainerHero } from './components/AimTrainerHero';
 import { GameModal } from './components/DetailModals';
 import { CrosshairCursor } from './components/CrosshairCursor';
 import { InteractiveBunny } from './components/InteractiveBunny';
+import { PixelGirlLogo } from './components/PixelGirlLogo';
+import { LoadingScreen } from './components/LoadingScreen';
 
 const GENRES: GameGenre[] = ['All', 'FPS', 'Sandbox'];
 const THEME_STORAGE_KEY = 'jojo_theme_mode';
@@ -32,6 +34,7 @@ export default function App() {
   const [selectedGenre, setSelectedGenre] = useState<GameGenre>('All');
   const [activeGame, setActiveGame] = useState<GameEntry | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showLoader, setShowLoader] = useState(true);
   const bannerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -61,14 +64,16 @@ export default function App() {
       id="top"
       className="min-h-screen overflow-x-clip bg-[#F4F5FA] text-slate-900 dark:bg-[#06050B] dark:text-[#F4F4F8] arcade-grid-bg transition-colors duration-200"
     >
+      {showLoader && <LoadingScreen onComplete={() => setShowLoader(false)} />}
       {/* Top Bar Contract: Brand wordmark (JOJO) — concise nav links — primary action + theme switch */}
       <header className="sticky top-0 z-40 border-b border-sky-200/80 dark:border-[#00F0FF]/20 bg-[#F4F5FA]/90 dark:bg-[#06050B]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-10">
           <a
             href="#top"
-            className="font-display text-xl font-bold tracking-tight text-[#0369A1] dark:text-[#00F0FF] neon-text-cyan whitespace-nowrap shrink-0"
+            aria-label="Home"
+            className="inline-flex items-center shrink-0 rounded-lg p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
           >
-            JOJO
+            <PixelGirlLogo />
           </a>
 
           <nav
