@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "StarStats": {
+      "title": "StarStats",
+      "description": "Shared visitor star counter for the website.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Total number of stars given by visitors."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last star update."
+        }
+      },
+      "required": ["count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/site_stats/{statId}": {
+      "schema": { "$ref": "#/entities/StarStats" },
+      "description": "Public non-PII site statistics document for visitor stars (statId = 'stars')."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Copy, Check, ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { Menu, X, Copy, Check, ArrowUpRight, Sun, Moon, Star } from 'lucide-react';
 import {
   GAMES,
   GEAR_LIST,
@@ -16,9 +16,11 @@ import { CrosshairCursor } from './components/CrosshairCursor';
 import { InteractiveBunny } from './components/InteractiveBunny';
 import { PixelGirlLogo } from './components/PixelGirlLogo';
 import { LoadingScreen } from './components/LoadingScreen';
+import { fetchStarCount, toggleWebsiteStar } from './lib/firebase';
 
 const GENRES: GameGenre[] = ['All', 'FPS', 'Sandbox'];
 const THEME_STORAGE_KEY = 'jojo_theme_mode';
+const STAR_STORAGE_KEY = 'jojo_website_starred';
 const MARQUEE_TEXT = 'Valorant · Minecraft · PUBG PC · 600 Hours · 800 DPI · 0.175 Sens';
 
 export default function App() {
@@ -35,6 +37,16 @@ export default function App() {
   const [activeGame, setActiveGame] = useState<GameEntry | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showLoader, setShowLoader] = useState(true);
+  const [starCount, setStarCount] = useState(0);
+  const [starLoaded, setStarLoaded] = useState(false);
+  const [hasStarred, setHasStarred] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STAR_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [starPending, setStarPending] = useState(false);
   const bannerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -45,6 +57,22 @@ export default function App() {
       // Ignore storage errors
     }
   }, [theme]);
+
+  useEffect(() => {
+    let active = true;
+    fetchStarCount()
+      .then((count) => {
+        if (!active) return;
+        setStarCount(count);
+        setStarLoaded(true);
+      })
+      .catch(() => {
+        if (active) setStarLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredGames =
     selectedGenre === 'All'
@@ -57,6 +85,39 @@ export default function App() {
     window.setTimeout(() => {
       setCopiedId((prev) => (prev === id ? null : prev));
     }, 1800);
+  };
+
+  const handleToggleStar = async () => {
+    if (starPending) return;
+    const nextStarred = !hasStarred;
+    const delta: 1 | -1 = nextStarred ? 1 : -1;
+    const prevCount = starCount;
+    const optimisticCount = Math.max(0, prevCount + delta);
+
+    setStarPending(true);
+    setHasStarred(nextStarred);
+    setStarCount(optimisticCount);
+    try {
+      localStorage.setItem(STAR_STORAGE_KEY, nextStarred ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+
+    try {
+      const updated = await toggleWebsiteStar(delta);
+      setStarCount(updated);
+      setStarLoaded(true);
+    } catch {
+      setHasStarred(!nextStarred);
+      setStarCount(prevCount);
+      try {
+        localStorage.setItem(STAR_STORAGE_KEY, !nextStarred ? '1' : '0');
+      } catch {
+        // Ignore storage errors
+      }
+    } finally {
+      setStarPending(false);
+    }
   };
 
   return (
@@ -118,6 +179,35 @@ export default function App() {
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-300 dark:border-[#00F0FF]/35 bg-white dark:bg-[#0D0B18] text-[#0369A1] dark:text-[#00F0FF] shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#00F0FF]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleStar}
+              disabled={starPending}
+              aria-pressed={hasStarred}
+              aria-label={
+                hasStarred
+                  ? `Remove your star (${starCount} stars)`
+                  : `Give this website a star (${starCount} stars)`
+              }
+              title={hasStarred ? 'Thanks for the star!' : 'Give this website a star'}
+              className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF] ${
+                hasStarred
+                  ? 'border-[#DB2777]/65 dark:border-[#FF2A85]/70 bg-pink-50 dark:bg-[#FF2A85]/15 text-[#BE185D] dark:text-[#FF5CA8] neon-pink-glow'
+                  : 'border-sky-300 dark:border-[#00F0FF]/35 bg-white dark:bg-[#0D0B18] text-slate-700 dark:text-zinc-200 hover:border-amber-400 dark:hover:border-[#FACC15]/60 hover:bg-amber-50/70 dark:hover:bg-[#FACC15]/10'
+              }`}
+            >
+              <Star
+                className={`h-4 w-4 transition-transform duration-150 ${
+                  hasStarred
+                    ? 'fill-amber-400 text-amber-500 dark:fill-[#FACC15] dark:text-[#FACC15] scale-110'
+                    : 'text-amber-500 dark:text-[#FACC15]'
+                }`}
+              />
+              <span className="font-mono text-xs font-semibold tabular-nums">
+                {starLoaded ? starCount : '–'}
+              </span>
             </button>
 
             <button
