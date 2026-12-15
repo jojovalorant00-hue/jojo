@@ -111,8 +111,8 @@ export function CrosshairCursor() {
         }
 
         const darkMode = isDarkRef.current;
-        const primaryRgb = darkMode ? '0, 240, 255' : '2, 132, 199';
-        const secondaryRgb = darkMode ? '255, 42, 133' : '219, 39, 119';
+        const primaryRgb = darkMode ? '0, 255, 255' : '2, 132, 199';
+        const secondaryRgb = darkMode ? '255, 0, 255' : '219, 39, 119';
 
         for (let i = 1; i < points.length; i++) {
           const prev = points[i - 1];
@@ -165,17 +165,17 @@ export function CrosshairCursor() {
   const gap = pressed ? 2 : hoverInteractive ? 4 : 6;
   const barColor = hoverInteractive
     ? isDark
-      ? '#FF2A85'
+      ? '#FF00FF'
       : '#DB2777'
     : isDark
-      ? '#00F0FF'
+      ? '#00FFFF'
       : '#0284C7';
   const dotColor = hoverInteractive
     ? isDark
-      ? '#00F0FF'
+      ? '#00FFFF'
       : '#0284C7'
     : isDark
-      ? '#FF2A85'
+      ? '#FF00FF'
       : '#DB2777';
 
   return (

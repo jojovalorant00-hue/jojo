@@ -55,7 +55,7 @@ export function PixelGirlLogo() {
         src={SOURCE_IMAGE}
         alt="JOJO pixelated logo"
         referrerPolicy="no-referrer"
-        className="h-12 w-12 shrink-0 rounded-lg border border-sky-300/80 dark:border-[#00F0FF]/50 object-cover object-top shadow-[0_0_12px_rgba(255,42,133,0.4)]"
+        className="h-12 w-12 shrink-0 rounded-lg border border-sky-300/80 dark:border-[#00FFFF]/60 object-cover object-top shadow-[0_0_12px_rgba(0,255,255,0.35)]"
       />
     );
   }
@@ -66,7 +66,7 @@ export function PixelGirlLogo() {
       width={DISPLAY_SIZE}
       height={DISPLAY_SIZE}
       aria-label="JOJO pixelated logo"
-      className="block h-12 w-12 shrink-0 rounded-lg border border-sky-300/80 dark:border-[#00F0FF]/50 bg-[#EAEFF9] dark:bg-[#0D0B18] [image-rendering:pixelated] shadow-[0_0_12px_rgba(255,42,133,0.4)] transition-transform duration-150 hover:scale-105"
+      className="block h-12 w-12 shrink-0 rounded-lg border border-sky-300/80 dark:border-[#00FFFF]/60 bg-[#EAEFF9] dark:bg-[#1C172B] [image-rendering:pixelated] shadow-[0_0_12px_rgba(0,255,255,0.35)] transition-transform duration-150 hover:scale-105"
     />
   );
 }

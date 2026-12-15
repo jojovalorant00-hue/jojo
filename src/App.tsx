@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Copy, Check, ArrowUpRight, Sun, Moon, Star } from 'lucide-react';
+import { Menu, X, Copy, Check, Sun, Moon, Star } from 'lucide-react';
 import {
   GAMES,
   GEAR_LIST,
@@ -123,33 +123,33 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen overflow-x-clip bg-[#F4F5FA] text-slate-900 dark:bg-[#06050B] dark:text-[#F4F4F8] arcade-grid-bg transition-colors duration-200"
+      className="min-h-screen overflow-x-clip bg-[#F4F5FA] text-slate-900 dark:bg-[#0D031B] dark:text-[#FFFFFF] arcade-grid-bg transition-colors duration-200"
     >
       {showLoader && <LoadingScreen onComplete={() => setShowLoader(false)} />}
       {/* Top Bar Contract: Brand wordmark (JOJO) — concise nav links — primary action + theme switch */}
-      <header className="sticky top-0 z-40 border-b border-sky-200/80 dark:border-[#00F0FF]/20 bg-[#F4F5FA]/90 dark:bg-[#06050B]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-sky-200/80 dark:border-[#00FFFF]/25 bg-[#F4F5FA]/90 dark:bg-[#0D031B]/92 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-10">
           <a
             href="#top"
             aria-label="Home"
-            className="inline-flex items-center shrink-0 rounded-lg p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
+            className="inline-flex items-center shrink-0 rounded-lg p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00FFFF]"
           >
             <PixelGirlLogo />
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-8 font-display text-xs text-slate-700 dark:text-zinc-300"
+            className="hidden md:flex items-center gap-8 font-display text-xs text-slate-700 dark:text-[#C0C0C0]"
           >
             <a
               href="#games"
-              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#DB2777] dark:hover:text-[#FF5CA8] hover:underline hover:underline-offset-8"
+              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#DB2777] dark:hover:text-[#00FFFF] hover:underline hover:underline-offset-8"
             >
               Games
             </a>
             <a
               href="#discord"
-              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#0284C7] dark:hover:text-[#00F0FF] hover:underline hover:underline-offset-8"
+              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#0284C7] dark:hover:text-[#FF00FF] hover:underline hover:underline-offset-8"
             >
               Discord
             </a>
@@ -159,7 +159,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleCopy('header-discord', DISCORD_HANDLE)}
-              className="hidden sm:inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#DB2777] dark:bg-[#D8146B] px-4 py-2 font-display text-xs font-bold text-white neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#B80F59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
+              className="hidden sm:inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-4 py-2 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#33FFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#FF00FF]"
             >
               {copiedId === 'header-discord' ? (
                 <>
@@ -176,7 +176,7 @@ export default function App() {
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-300 dark:border-[#00F0FF]/35 bg-white dark:bg-[#0D0B18] text-[#0369A1] dark:text-[#00F0FF] shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#00F0FF]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-300 dark:border-[#FF00FF]/45 bg-white dark:bg-[#1C172B] text-[#0369A1] dark:text-[#FF00FF] shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#2A2240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00FFFF]"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -192,17 +192,17 @@ export default function App() {
                   : `Give this website a star (${starCount} stars)`
               }
               title={hasStarred ? 'Thanks for the star!' : 'Give this website a star'}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF] ${
+              className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00FFFF] ${
                 hasStarred
-                  ? 'border-[#DB2777]/65 dark:border-[#FF2A85]/70 bg-pink-50 dark:bg-[#FF2A85]/15 text-[#BE185D] dark:text-[#FF5CA8] neon-pink-glow'
-                  : 'border-sky-300 dark:border-[#00F0FF]/35 bg-white dark:bg-[#0D0B18] text-slate-700 dark:text-zinc-200 hover:border-amber-400 dark:hover:border-[#FACC15]/60 hover:bg-amber-50/70 dark:hover:bg-[#FACC15]/10'
+                  ? 'border-[#DB2777]/65 dark:border-[#00FFFF]/75 bg-pink-50 dark:bg-[#00FFFF]/15 text-[#BE185D] dark:text-[#00FFFF] neon-pink-glow'
+                  : 'border-sky-300 dark:border-[#FF00FF]/35 bg-white dark:bg-[#1C172B] text-slate-700 dark:text-white hover:border-amber-400 dark:hover:border-[#00FFFF]/75 hover:bg-amber-50/70 dark:hover:bg-[#2A2240]'
               }`}
             >
               <Star
                 className={`h-4 w-4 transition-transform duration-150 ${
                   hasStarred
-                    ? 'fill-amber-400 text-amber-500 dark:fill-[#FACC15] dark:text-[#FACC15] scale-110'
-                    : 'text-amber-500 dark:text-[#FACC15]'
+                    ? 'fill-amber-400 text-amber-500 dark:fill-[#00FFFF] dark:text-[#00FFFF] scale-110'
+                    : 'text-amber-500 dark:text-[#FF00FF]'
                 }`}
               />
               <span className="font-mono text-xs font-semibold tabular-nums">
@@ -215,7 +215,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-300 dark:border-[#00F0FF]/30 text-[#0369A1] dark:text-[#00F0FF] md:hidden hover:bg-sky-100 dark:hover:bg-[#00F0FF]/10"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-300 dark:border-[#FF00FF]/35 bg-white dark:bg-[#1C172B] text-[#0369A1] dark:text-[#00FFFF] md:hidden hover:bg-sky-100 dark:hover:bg-[#2A2240]"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -223,19 +223,19 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-sky-200 dark:border-[#00F0FF]/20 bg-white dark:bg-[#0D0B18] px-4 py-4 md:hidden">
-            <nav className="flex flex-col gap-2 font-display text-xs text-slate-800 dark:text-zinc-200">
+          <div className="border-t border-sky-200 dark:border-[#00FFFF]/25 bg-white dark:bg-[#1C172B] px-4 py-4 md:hidden">
+            <nav className="flex flex-col gap-2 font-display text-xs text-slate-800 dark:text-white">
               <a
                 href="#games"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 hover:bg-pink-50 dark:hover:bg-[#FF2A85]/15 hover:text-[#DB2777] dark:hover:text-[#FF5CA8]"
+                className="rounded-lg px-3 py-2.5 hover:bg-pink-50 dark:hover:bg-[#00FFFF]/15 hover:text-[#DB2777] dark:hover:text-[#00FFFF]"
               >
                 Games
               </a>
               <a
                 href="#discord"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 hover:bg-sky-50 dark:hover:bg-[#00F0FF]/15 hover:text-[#0369A1] dark:hover:text-[#00F0FF]"
+                className="rounded-lg px-3 py-2.5 hover:bg-sky-50 dark:hover:bg-[#FF00FF]/15 hover:text-[#0369A1] dark:hover:text-[#FF00FF]"
               >
                 Discord
               </a>
@@ -245,7 +245,7 @@ export default function App() {
                   handleCopy('mobile-discord', DISCORD_HANDLE);
                   setMobileMenuOpen(false);
                 }}
-                className="mt-2 min-h-[44px] w-full rounded-lg bg-[#DB2777] dark:bg-[#D8146B] px-4 py-2.5 font-display text-xs font-bold text-white neon-pink-glow"
+                className="mt-2 min-h-[44px] w-full rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-4 py-2.5 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow"
               >
                 Copy Discord ({DISCORD_HANDLE})
               </button>
@@ -258,9 +258,9 @@ export default function App() {
         {/* Split-Screen Hero */}
         <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-8 sm:px-6 lg:px-10 lg:pt-8 lg:pb-10">
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="flex flex-col justify-between rounded-xl border border-pink-200 dark:border-[#FF2A85]/35 bg-white dark:bg-[#0D0B18] p-6 sm:p-8 lg:p-10 neon-pink-glow lg:col-span-6">
+            <div className="flex flex-col justify-between rounded-xl border border-pink-200 dark:border-[#00FFFF]/30 bg-white dark:bg-[#1C172B] p-6 sm:p-8 lg:p-10 neon-pink-glow lg:col-span-6">
               <div>
-                <p className="font-mono text-xs font-medium tracking-wide text-[#0369A1] dark:text-[#00F0FF]">
+                <p className="font-mono text-xs font-medium tracking-wide text-[#0369A1] dark:text-[#FF00FF]">
                   Personal Arcade · PC & Competitive
                 </p>
 
@@ -268,7 +268,7 @@ export default function App() {
                   Play fast. Aim sharp.
                 </h1>
 
-                <p className="mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-slate-600 dark:text-zinc-300">
+                <p className="mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-slate-600 dark:text-[#C0C0C0]">
                   I&apos;m JOJO. With 600 hours logged across Valorant, Minecraft, and PUBG PC,
                   here&apos;s my game rotation, sensitivity setup, and desk gear.
                 </p>
@@ -278,17 +278,16 @@ export default function App() {
                 <a
                   href="#games"
                   data-bunny-ledge="explore-games"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#DB2777] dark:bg-[#D8146B] px-5 sm:px-6 py-2.5 font-display text-xs font-bold text-white neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#B80F59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-5 sm:px-6 py-2.5 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#33FFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#FF00FF]"
                 >
                   Explore Games
                 </a>
                 <a
                   href="#gear"
                   data-bunny-ledge="view-setup"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-sky-300 dark:border-[#00F0FF]/40 px-4 sm:px-5 py-2.5 font-display text-xs text-[#0369A1] dark:text-[#00F0FF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#00F0FF]/10"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-sky-300 dark:border-[#FF00FF]/50 px-4 sm:px-5 py-2.5 font-display text-xs text-[#0369A1] dark:text-[#FF00FF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#FF00FF]/12"
                 >
                   View Setup
-                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
@@ -299,15 +298,15 @@ export default function App() {
           </div>
 
           {/* Full-Width 4-Column KPI Row below Hero Split */}
-          <div className="mt-5 grid grid-cols-2 divide-x divide-y divide-slate-200 dark:divide-white/10 overflow-hidden rounded-xl border border-sky-200 dark:border-[#00F0FF]/25 bg-white dark:bg-[#0D0B18] sm:grid-cols-4 sm:divide-y-0">
+          <div className="mt-5 grid grid-cols-2 divide-x divide-y divide-slate-200 dark:divide-white/15 overflow-hidden rounded-xl border border-sky-200 dark:border-[#FF00FF]/25 bg-white dark:bg-[#1C172B] sm:grid-cols-4 sm:divide-y-0">
             {HERO_METRICS.map((metric, idx) => (
               <div key={metric.label} className="px-4 py-4 sm:px-6">
-                <p className="text-xs text-slate-500 dark:text-zinc-400">{metric.label}</p>
+                <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">{metric.label}</p>
                 <p
                   className={`mt-1 font-display text-lg sm:text-xl font-bold tabular-nums ${
                     idx % 2 === 0
-                      ? 'text-[#0369A1] dark:text-[#00F0FF]'
-                      : 'text-[#DB2777] dark:text-[#FF5CA8]'
+                      ? 'text-[#0369A1] dark:text-[#00FFFF]'
+                      : 'text-[#DB2777] dark:text-[#FF00FF]'
                   }`}
                 >
                   {metric.value}
@@ -323,7 +322,7 @@ export default function App() {
 
           <div
             ref={bannerRef}
-            className="w-full overflow-hidden border-y border-pink-200 dark:border-[#FF2A85]/25 bg-[#EAEFF9] dark:bg-[#090814] py-3.5 font-display text-xs tracking-wide text-[#0369A1] dark:text-[#00F0FF] select-none"
+            className="w-full overflow-hidden border-y border-pink-200 dark:border-[#00FFFF]/30 bg-[#EAEFF9] dark:bg-[#140B26] py-3.5 font-display text-xs tracking-wide text-[#0369A1] dark:text-[#00FFFF] select-none"
             aria-hidden="true"
           >
             <div className="animate-marquee">
@@ -348,7 +347,7 @@ export default function App() {
         >
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs font-medium tracking-wide text-[#BE185D] dark:text-[#FF5CA8]">
+              <p className="font-mono text-xs font-medium tracking-wide text-[#BE185D] dark:text-[#FF00FF]">
                 Main Rotation
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl [text-wrap:balance]">
@@ -359,7 +358,7 @@ export default function App() {
             <div
               role="group"
               aria-label="Filter games by genre"
-              className="flex flex-wrap items-center gap-1 rounded-lg border border-sky-200 dark:border-[#00F0FF]/25 bg-white dark:bg-[#0D0B18] p-1 self-start sm:self-auto"
+              className="flex flex-wrap items-center gap-1 rounded-lg border border-sky-200 dark:border-white/15 bg-white dark:bg-[#1C172B] p-1 self-start sm:self-auto"
             >
               {GENRES.map((genre) => (
                 <button
@@ -368,8 +367,8 @@ export default function App() {
                   onClick={() => setSelectedGenre(genre)}
                   className={`min-h-[36px] whitespace-nowrap shrink-0 rounded-md px-3.5 py-1.5 font-display text-xs transition-all duration-150 ${
                     selectedGenre === genre
-                      ? 'bg-[#DB2777] dark:bg-[#D8146B] text-white neon-pink-glow'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-[#0369A1] dark:hover:text-[#00F0FF]'
+                      ? 'bg-[#DB2777] dark:bg-[#00FFFF] text-white dark:text-[#0D031B] font-bold neon-pink-glow'
+                      : 'text-slate-600 dark:text-[#C0C0C0] hover:text-[#0369A1] dark:hover:text-[#00FFFF]'
                   }`}
                 >
                   {genre}
@@ -384,7 +383,7 @@ export default function App() {
                 key={game.id}
                 type="button"
                 onClick={() => setActiveGame(game)}
-                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D0B18] text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0284C7] dark:hover:border-[#00F0FF]/60 hover:shadow-[0_12px_28px_-10px_rgba(2,132,199,0.22)] dark:hover:shadow-[0_0_24px_rgba(0,240,255,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#00F0FF]"
+                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#1C172B] text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0284C7] dark:hover:border-[#00FFFF]/70 hover:shadow-[0_12px_28px_-10px_rgba(2,132,199,0.22)] dark:hover:shadow-[0_0_24px_rgba(0,255,255,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#FF00FF]"
               >
                 <div className="relative h-52 sm:h-56 w-full overflow-hidden">
                   <GameArtwork
@@ -394,28 +393,25 @@ export default function App() {
                     title={`${game.title} cover art`}
                     className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white dark:from-[#0D0B18] via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white dark:from-[#1C172B] via-transparent to-transparent" />
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <p className="font-mono text-xs font-medium text-[#0369A1] dark:text-[#00F0FF]">
+                    <p className="font-mono text-xs font-medium text-[#0369A1] dark:text-[#00FFFF]">
                       {game.genre} · {game.hours.toLocaleString()} hrs · {game.rank}
                     </p>
-                    <div className="mt-2 flex items-center justify-between gap-3">
-                      <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                        {game.title}
-                      </h3>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 dark:text-zinc-400 transition-colors group-hover:text-[#DB2777] dark:group-hover:text-[#FF5CA8]" />
-                    </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+                    <h3 className="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">
+                      {game.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-[#C0C0C0]">
                       {game.summary}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-200 dark:border-white/10 pt-4 text-xs text-slate-500 dark:text-zinc-400">
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-200 dark:border-white/15 pt-4 text-xs text-slate-500 dark:text-[#C0C0C0]">
                     <span>{game.mainRole}</span>
-                    <span className="font-mono font-semibold text-[#BE185D] dark:text-[#FF5CA8] tabular-nums">
+                    <span className="font-mono font-semibold text-[#BE185D] dark:text-[#FF00FF] tabular-nums">
                       {game.winRate}
                     </span>
                   </div>
@@ -428,36 +424,36 @@ export default function App() {
         {/* Section 2: Gear & Sensitivity */}
         <section
           id="gear"
-          className="border-t border-slate-200 dark:border-white/10 bg-[#EAEFF9]/70 dark:bg-[#090814]/85 py-14 lg:py-20"
+          className="border-t border-slate-200 dark:border-white/10 bg-[#EAEFF9]/70 dark:bg-[#140B26]/90 py-14 lg:py-20"
         >
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <p className="font-mono text-xs font-medium tracking-wide text-[#BE185D] dark:text-[#FF5CA8]">
+                <p className="font-mono text-xs font-medium tracking-wide text-[#BE185D] dark:text-[#FF00FF]">
                   Hardware
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
                   Gear & System
                 </h2>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 dark:text-[#C0C0C0]">
                   Lightweight wireless aim, gasket mechanical switches, dual-dynamic IEM audio, and
                   RTX 5060 performance.
                 </p>
 
-                <dl className="mt-8 divide-y divide-slate-200 dark:divide-white/10 border-y border-sky-200 dark:border-[#00F0FF]/25">
+                <dl className="mt-8 divide-y divide-slate-200 dark:divide-white/15 border-y border-sky-200 dark:border-[#FF00FF]/25">
                   {GEAR_LIST.map((item) => (
                     <div
                       key={item.slot}
                       className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center sm:gap-4"
                     >
-                      <dt className="font-display text-xs text-[#0369A1] dark:text-[#00F0FF] sm:w-28 shrink-0">
+                      <dt className="font-display text-xs text-[#0369A1] dark:text-[#00FFFF] sm:w-28 shrink-0">
                         {item.slot}
                       </dt>
                       <dd className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                         <span className="text-sm font-medium text-slate-900 dark:text-white">
                           {item.model}
                         </span>
-                        <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+                        <span className="font-mono text-xs text-slate-500 dark:text-[#C0C0C0] tabular-nums">
                           {item.detail}
                         </span>
                       </dd>
@@ -467,10 +463,10 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-xl border border-pink-200 dark:border-[#FF2A85]/35 bg-white dark:bg-[#0D0B18] p-6 sm:p-8 neon-pink-glow">
-                  <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
+                <div className="rounded-xl border border-pink-200 dark:border-[#00FFFF]/30 bg-white dark:bg-[#1C172B] p-6 sm:p-8 neon-pink-glow">
+                  <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-white/15 pb-5">
                     <div>
-                      <p className="font-mono text-xs font-medium text-[#0369A1] dark:text-[#00F0FF]">
+                      <p className="font-mono text-xs font-medium text-[#0369A1] dark:text-[#FF00FF]">
                         In-Game Config · {SENSITIVITY_PROFILE.game}
                       </p>
                       <h3 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">
@@ -481,41 +477,41 @@ export default function App() {
 
                   <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4">
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-zinc-400">Mouse DPI</p>
-                      <p className="mt-1 font-display text-lg font-bold text-[#0369A1] dark:text-[#00F0FF] tabular-nums">
+                      <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">Mouse DPI</p>
+                      <p className="mt-1 font-display text-lg font-bold text-[#0369A1] dark:text-[#00FFFF] tabular-nums">
                         {SENSITIVITY_PROFILE.dpi}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-zinc-400">In-Game</p>
-                      <p className="mt-1 font-display text-lg font-bold text-[#DB2777] dark:text-[#FF5CA8] tabular-nums">
+                      <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">In-Game</p>
+                      <p className="mt-1 font-display text-lg font-bold text-[#DB2777] dark:text-[#FF00FF] tabular-nums">
                         {SENSITIVITY_PROFILE.inGameSens}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-zinc-400">eDPI</p>
+                      <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">eDPI</p>
                       <p className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white tabular-nums">
                         {SENSITIVITY_PROFILE.edpi}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500 dark:text-zinc-400">Polling</p>
+                      <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">Polling</p>
                       <p className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white tabular-nums">
                         {SENSITIVITY_PROFILE.pollingRate}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-8 border-t border-slate-200 dark:border-white/10 pt-5">
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">Crosshair Code</p>
-                    <div className="mt-2.5 flex items-center justify-between gap-3 rounded-lg border border-sky-200 dark:border-[#00F0FF]/25 bg-slate-50 dark:bg-[#06050B] px-3.5 py-2.5">
-                      <code className="truncate font-mono text-xs text-[#0369A1] dark:text-[#00F0FF]">
+                  <div className="mt-8 border-t border-slate-200 dark:border-white/15 pt-5">
+                    <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">Crosshair Code</p>
+                    <div className="mt-2.5 flex items-center justify-between gap-3 rounded-lg border border-sky-200 dark:border-[#00FFFF]/25 bg-slate-50 dark:bg-[#0D031B] px-3.5 py-2.5">
+                      <code className="truncate font-mono text-xs text-[#0369A1] dark:text-[#00FFFF]">
                         {SENSITIVITY_PROFILE.crosshairCode}
                       </code>
                       <button
                         type="button"
                         onClick={() => handleCopy('crosshair', SENSITIVITY_PROFILE.crosshairCode)}
-                        className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-md bg-[#DB2777] dark:bg-[#D8146B] px-3 py-1.5 font-display text-xs text-white whitespace-nowrap transition-colors hover:bg-[#BE185D] dark:hover:bg-[#B80F59]"
+                        className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-md bg-[#DB2777] dark:bg-[#00FFFF] px-3 py-1.5 font-display text-xs font-bold text-white dark:text-[#0D031B] whitespace-nowrap transition-colors hover:bg-[#BE185D] dark:hover:bg-[#33FFFF]"
                       >
                         {copiedId === 'crosshair' ? (
                           <>
@@ -540,11 +536,11 @@ export default function App() {
         {/* Minimal Discord Strip */}
         <section
           id="discord"
-          className="border-t border-sky-200 dark:border-[#00F0FF]/20 bg-white dark:bg-[#06050B] py-12"
+          className="border-t border-sky-200 dark:border-[#00FFFF]/25 bg-white dark:bg-[#1C172B] py-12"
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-10">
             <div>
-              <p className="font-mono text-xs font-medium tracking-wide text-[#0369A1] dark:text-[#00F0FF]">
+              <p className="font-mono text-xs font-medium tracking-wide text-[#0369A1] dark:text-[#FF00FF]">
                 Discord
               </p>
               <p className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white neon-text-pink">
@@ -555,7 +551,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleCopy('discord-strip', DISCORD_HANDLE)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#DB2777] dark:bg-[#D8146B] px-5 py-2.5 font-display text-xs font-bold text-white neon-pink-glow whitespace-nowrap shrink-0 transition-colors hover:bg-[#BE185D] dark:hover:bg-[#B80F59]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-5 py-2.5 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow whitespace-nowrap shrink-0 transition-colors hover:bg-[#BE185D] dark:hover:bg-[#33FFFF]"
             >
               {copiedId === 'discord-strip' ? (
                 <>
@@ -573,17 +569,17 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-white/10 bg-[#F4F5FA] dark:bg-[#06050B] py-8">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-zinc-400 sm:flex-row sm:px-6 lg:px-10">
-          <p className="font-display text-slate-600 dark:text-zinc-400">© 2026 JOJO.</p>
+      <footer className="border-t border-slate-200 dark:border-white/10 bg-[#F4F5FA] dark:bg-[#0D031B] py-8">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-[#C0C0C0] sm:flex-row sm:px-6 lg:px-10">
+          <p className="font-display text-slate-600 dark:text-white">© 2026 JOJO.</p>
           <div className="flex items-center gap-6 font-display">
-            <a href="#games" className="transition-colors hover:text-[#DB2777] dark:hover:text-[#FF5CA8]">
+            <a href="#games" className="transition-colors hover:text-[#DB2777] dark:hover:text-[#00FFFF]">
               Games
             </a>
-            <a href="#discord" className="transition-colors hover:text-[#0284C7] dark:hover:text-[#00F0FF]">
+            <a href="#discord" className="transition-colors hover:text-[#0284C7] dark:hover:text-[#FF00FF]">
               Discord
             </a>
-            <a href="#top" className="transition-colors hover:text-[#DB2777] dark:hover:text-[#FF5CA8]">
+            <a href="#top" className="transition-colors hover:text-[#DB2777] dark:hover:text-[#00FFFF]">
               Top
             </a>
           </div>
