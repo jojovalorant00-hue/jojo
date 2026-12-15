@@ -281,7 +281,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                       <div className="orbit-counter-spin">
                         <div
                           title={game.label}
-                          className={`flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg border bg-white/95 dark:bg-[#1C172B]/95 backdrop-blur-sm sm:h-10 sm:w-10 ${game.badgeClass}`}
+                          className={`flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg border bg-white/95 dark:bg-[#1C172B]/95 sm:h-10 sm:w-10 ${game.badgeClass}`}
                         >
                           <OrbitGameIcon id={game.id} />
                         </div>

@@ -45,7 +45,7 @@ export function AimTrainerHero() {
   };
 
   return (
-    <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-xl border border-sky-200 dark:border-[#FF00FF]/35 bg-white dark:bg-[#1C172B] p-5 sm:p-6 neon-cyan-glow">
+    <div className="pointer-events-none relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-xl border border-sky-200/85 dark:border-[#FF00FF]/35 bg-white/80 dark:bg-[#1C172B]/78 p-5 sm:p-6 neon-cyan-glow">
       <div
         className="pointer-events-none absolute inset-0 opacity-35"
         style={{
@@ -62,7 +62,7 @@ export function AimTrainerHero() {
           </p>
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-[#0D031B] p-1">
+        <div className="pointer-events-auto flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/15 bg-slate-100/90 dark:bg-[#0D031B]/90 p-1">
           <button
             type="button"
             onClick={() => setMode('profile')}
@@ -92,7 +92,7 @@ export function AimTrainerHero() {
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center py-6">
           <div
             data-bunny-ledge="pfp"
-            className="relative h-48 w-48 overflow-hidden rounded-xl border-2 border-[#0284C7]/70 dark:border-[#00FFFF]/75 bg-slate-100 dark:bg-[#0D031B] neon-pink-glow"
+            className="pointer-events-auto relative h-48 w-48 overflow-hidden rounded-xl border-2 border-[#0284C7]/70 dark:border-[#00FFFF]/75 bg-slate-100 dark:bg-[#0D031B] neon-pink-glow"
           >
             <img
               src="/assets/aistudio/______________f6d2f89f.jpg"
@@ -106,7 +106,7 @@ export function AimTrainerHero() {
           </p>
         </div>
       ) : (
-        <div className="relative z-10 my-4 flex-1 overflow-hidden rounded-lg border border-sky-200 dark:border-[#00FFFF]/30 bg-slate-50 dark:bg-[#0D031B]">
+        <div className="pointer-events-auto relative z-10 my-4 min-h-[220px] flex-1 overflow-hidden rounded-lg border border-sky-200 dark:border-[#00FFFF]/30 bg-slate-50/85 dark:bg-[#0D031B]/85">
           <div
             className="absolute inset-0 opacity-35"
             style={{
@@ -165,7 +165,7 @@ export function AimTrainerHero() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-white transition-colors hover:bg-sky-100 dark:hover:bg-[#00FFFF]/15 hover:text-[#0369A1] dark:hover:text-[#00FFFF]"
+              className="pointer-events-auto inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-white transition-colors hover:bg-sky-100 dark:hover:bg-[#00FFFF]/15 hover:text-[#0369A1] dark:hover:text-[#00FFFF]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset

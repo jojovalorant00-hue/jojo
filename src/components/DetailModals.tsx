@@ -22,7 +22,7 @@ export function GameModal({ game, onClose }: GameModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-[#0D031B]/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 dark:bg-[#0D031B]/90 p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
