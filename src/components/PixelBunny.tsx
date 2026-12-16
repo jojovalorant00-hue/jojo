@@ -12,10 +12,10 @@ export type CustomPose = 'hop' | 'spin' | 'wave' | 'jet';
 export type BunnyAccent = 'pink' | 'cyan' | 'gold' | 'mint';
 
 export const BUNNY_ACCENT_HEX: Record<BunnyAccent, { main: string; sub: string }> = {
-  pink: { main: '#FF00FF', sub: '#00FFFF' },
-  cyan: { main: '#00FFFF', sub: '#FF00FF' },
-  gold: { main: '#00FFFF', sub: '#FFFFFF' },
-  mint: { main: '#FF00FF', sub: '#C0C0C0' },
+  pink: { main: '#A78BFA', sub: '#F43F5E' },
+  cyan: { main: '#C4B5FD', sub: '#E2E8F0' },
+  gold: { main: '#F43F5E', sub: '#F8FAFC' },
+  mint: { main: '#A78BFA', sub: '#E2E8F0' },
 };
 
 interface PixelBunnyProps {
@@ -48,7 +48,7 @@ export function PixelBunny({
       {photoFlash && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-2 -right-3 h-10 w-10 rounded-full bg-[#00F0FF]/80 blur-[3px]"
+          className="pointer-events-none absolute -top-2 -right-3 h-10 w-10 rounded-full bg-[#C4B5FD]/80 blur-[3px]"
         />
       )}
 

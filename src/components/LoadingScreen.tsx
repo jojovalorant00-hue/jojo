@@ -22,21 +22,21 @@ const ORBIT_GAMES: OrbitGame[] = [
     label: 'Valorant',
     startAngle: -90,
     badgeClass:
-      'border-[#DB2777]/70 dark:border-[#FF00FF]/80 shadow-[0_6px_16px_rgba(219,39,119,0.28)] dark:shadow-[0_0_16px_rgba(255,0,255,0.42)]',
+      'border-[#F43F5E]/75 shadow-[0_0_16px_rgba(244,63,94,0.35)]',
   },
   {
     id: 'minecraft',
     label: 'Minecraft',
     startAngle: 30,
     badgeClass:
-      'border-[#16A34A]/70 dark:border-[#00FFFF]/80 shadow-[0_6px_16px_rgba(22,163,74,0.28)] dark:shadow-[0_0_16px_rgba(0,255,255,0.38)]',
+      'border-[#A78BFA]/75 shadow-[0_0_16px_rgba(167,139,250,0.35)]',
   },
   {
     id: 'pubg',
     label: 'PUBG PC',
     startAngle: 150,
     badgeClass:
-      'border-[#0284C7]/70 dark:border-[#00FFFF]/80 shadow-[0_6px_16px_rgba(2,132,199,0.28)] dark:shadow-[0_0_16px_rgba(0,255,255,0.42)]',
+      'border-[#E2E8F0]/70 shadow-[0_0_16px_rgba(226,232,240,0.28)]',
   },
 ];
 
@@ -230,15 +230,15 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
       {/* Arcade backdrop: hidden once the growing loader circle covers the screen */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-[#F4F5FA] dark:bg-[#0D031B] arcade-grid-bg ${
+        className={`absolute inset-0 bg-[#09090D] arcade-grid-bg ${
           isRevealing ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <div
-          className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-60"
+          className="pointer-events-none absolute inset-0 opacity-65"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 50% 42%, rgba(0, 255, 255, 0.16), transparent 44%), radial-gradient(circle at 50% 58%, rgba(255, 0, 255, 0.14), transparent 50%)',
+              'radial-gradient(circle at 50% 42%, rgba(167, 139, 250, 0.16), transparent 44%), radial-gradient(circle at 50% 58%, rgba(244, 63, 94, 0.11), transparent 50%)',
           }}
         />
       </div>
@@ -249,7 +249,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
           {/* Dashed HUD loader circle */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute h-[208px] w-[208px] rounded-full border border-dashed border-[#0284C7]/35 dark:border-[#FF00FF]/40 transition-opacity duration-150 sm:h-[264px] sm:w-[264px] ${
+            className={`pointer-events-none absolute h-[208px] w-[208px] rounded-full border border-dashed border-[#A78BFA]/40 transition-opacity duration-150 sm:h-[264px] sm:w-[264px] ${
               isExiting ? 'opacity-0' : 'opacity-100'
             }`}
           />
@@ -257,7 +257,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
           {/* Growing loader circle that expands until it covers the screen, then dissolves to reveal homepage */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 left-1/2 z-[25] h-[208px] w-[208px] rounded-full border-2 border-[#DB2777] dark:border-[#00FFFF] bg-[#F4F5FA] dark:bg-[#0D031B] shadow-[0_0_32px_rgba(219,39,119,0.35)] dark:shadow-[0_0_40px_rgba(0,255,255,0.45),0_0_80px_rgba(255,0,255,0.28)] sm:h-[264px] sm:w-[264px] loader-circle-cover ${
+            className={`pointer-events-none absolute top-1/2 left-1/2 z-[25] h-[208px] w-[208px] rounded-full border-2 border-[#A78BFA] bg-[#09090D] shadow-[0_0_40px_rgba(167,139,250,0.4),0_0_80px_rgba(244,63,94,0.18)] sm:h-[264px] sm:w-[264px] loader-circle-cover ${
               phase === 'growing'
                 ? 'is-growing'
                 : phase === 'revealing'
@@ -285,7 +285,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
                       <div className="orbit-counter-spin">
                         <div
                           title={game.label}
-                          className={`flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg border bg-white/95 dark:bg-[#1C172B]/95 sm:h-10 sm:w-10 ${game.badgeClass}`}
+                          className={`flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-lg border bg-[#14141E]/95 sm:h-10 sm:w-10 ${game.badgeClass}`}
                         >
                           <OrbitGameIcon id={game.id} />
                         </div>
@@ -301,22 +301,22 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
           <div className={`relative z-10 p-2 ${isRevealing ? 'opacity-0' : 'opacity-100'}`}>
             <span
               aria-hidden="true"
-              className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#DB2777] dark:border-[#00FFFF]"
+              className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#A78BFA]"
             />
             <span
               aria-hidden="true"
-              className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#0284C7] dark:border-[#FF00FF]"
+              className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#F43F5E]"
             />
             <span
               aria-hidden="true"
-              className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#0284C7] dark:border-[#FF00FF]"
+              className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#F43F5E]"
             />
             <span
               aria-hidden="true"
-              className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#DB2777] dark:border-[#00FFFF]"
+              className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#A78BFA]"
             />
 
-            <div className="relative h-36 w-36 overflow-hidden rounded-xl border-2 border-[#0284C7] dark:border-[#00FFFF] bg-white dark:bg-[#1C172B] neon-pink-glow sm:h-44 sm:w-44">
+            <div className="relative h-36 w-36 overflow-hidden rounded-xl border-2 border-[#A78BFA] bg-[#14141E] neon-pink-glow sm:h-44 sm:w-44">
               {!focused && (
                 <canvas
                   ref={canvasRef}
@@ -343,7 +343,7 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
         >
           <h1
             id="intro-headline"
-            className="mt-3 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white neon-text-pink sm:text-2xl [text-wrap:balance]"
+            className="mt-3 font-display text-lg font-bold tracking-tight text-white neon-text-pink sm:text-2xl [text-wrap:balance]"
           >
             Want to know about me
           </h1>
@@ -352,13 +352,13 @@ export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
             type="button"
             onClick={triggerExit}
             autoFocus
-            className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-7 py-3 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow transition-all duration-150 hover:scale-[1.03] hover:bg-[#BE185D] dark:hover:bg-[#33FFFF] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#FF00FF]"
+            className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#A78BFA] px-7 py-3 font-display text-xs font-bold text-[#09090D] neon-pink-glow transition-all duration-150 hover:scale-[1.03] hover:bg-[#C4B5FD] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F43F5E]"
           >
             Enter
             <ArrowRight className="h-4 w-4" />
           </button>
 
-          <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[#C0C0C0]">
+          <p className="mt-3 font-mono text-xs text-[#A1A1B5]">
             Press Enter or click to continue
           </p>
         </div>

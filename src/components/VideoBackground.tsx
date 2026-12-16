@@ -78,11 +78,11 @@ export function VideoBackground({ active }: VideoBackgroundProps) {
         muted
         playsInline
         preload="auto"
-        className="h-full w-full object-cover object-center opacity-55 dark:opacity-90 transition-opacity duration-200"
+        className="h-full w-full object-cover object-center opacity-92 transition-opacity duration-200"
       />
 
-      {/* Balanced atmospheric scrim preserving typography contrast across Light & Dark modes */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F4F5FA]/50 via-[#F4F5FA]/20 to-[#F4F5FA]/55 dark:from-[#0D031B]/35 dark:via-transparent dark:to-[#0D031B]/55" />
+      {/* Edge-only scrim so the video stays sharp and clear while framing foreground cards */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#09090D]/35 via-transparent to-[#09090D]/60" />
     </div>
   );
 }

@@ -518,10 +518,10 @@ export function InteractiveBunny({ bannerRef }: InteractiveBunnyProps) {
       }}
       className={`${
         isFreePhysics ? (isPerchedLedge ? 'fixed z-30' : 'fixed z-[45]') : 'absolute z-30'
-      } top-0 left-0 touch-none select-none will-change-transform focus-visible:outline-2 focus-visible:outline-[#00FFFF]`}
+      } top-0 left-0 touch-none select-none will-change-transform focus-visible:outline-2 focus-visible:outline-[#A78BFA]`}
     >
       {snapMessage && (
-        <div className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-[#00FFFF]/60 bg-[#1C172B] px-2 py-0.5 font-mono text-[10px] text-[#00FFFF]">
+        <div className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-[#A78BFA]/60 bg-[#14141E] px-2 py-0.5 font-mono text-[10px] text-[#C4B5FD]">
           {snapMessage}
         </div>
       )}

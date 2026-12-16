@@ -12,24 +12,9 @@ export function CrosshairCursor() {
   const [visible, setVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [hoverInteractive, setHoverInteractive] = useState(false);
-  const [isDark, setIsDark] = useState(true);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const reticleRef = useRef<HTMLDivElement | null>(null);
   const trailRef = useRef<TrailPoint[]>([]);
-  const isDarkRef = useRef(true);
-
-  useEffect(() => {
-    const syncTheme = () => {
-      const darkNow = document.documentElement.classList.contains('dark');
-      isDarkRef.current = darkNow;
-      setIsDark(darkNow);
-    };
-
-    syncTheme();
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -110,9 +95,8 @@ export function CrosshairCursor() {
           }
         }
 
-        const darkMode = isDarkRef.current;
-        const primaryRgb = darkMode ? '0, 255, 255' : '2, 132, 199';
-        const secondaryRgb = darkMode ? '255, 0, 255' : '219, 39, 119';
+        const primaryRgb = '167, 139, 250';
+        const secondaryRgb = '244, 63, 94';
 
         for (let i = 1; i < points.length; i++) {
           const prev = points[i - 1];
@@ -163,20 +147,8 @@ export function CrosshairCursor() {
   }
 
   const gap = pressed ? 2 : hoverInteractive ? 4 : 6;
-  const barColor = hoverInteractive
-    ? isDark
-      ? '#FF00FF'
-      : '#DB2777'
-    : isDark
-      ? '#00FFFF'
-      : '#0284C7';
-  const dotColor = hoverInteractive
-    ? isDark
-      ? '#00FFFF'
-      : '#0284C7'
-    : isDark
-      ? '#FF00FF'
-      : '#DB2777';
+  const barColor = hoverInteractive ? '#F43F5E' : '#A78BFA';
+  const dotColor = hoverInteractive ? '#A78BFA' : '#F43F5E';
 
   return (
     <>

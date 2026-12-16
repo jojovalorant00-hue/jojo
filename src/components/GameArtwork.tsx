@@ -14,19 +14,19 @@ const ACCENT_MAP: Record<
   { glow: string; primary: string; secondary: string }
 > = {
   crimson: {
-    glow: 'from-[#FF2A85]/25 via-[#00F0FF]/10 to-transparent',
-    primary: '#FF2A85',
-    secondary: '#00F0FF',
+    glow: 'from-[#F43F5E]/25 via-[#A78BFA]/12 to-transparent',
+    primary: '#F43F5E',
+    secondary: '#A78BFA',
   },
   emerald: {
-    glow: 'from-[#00F0FF]/25 via-[#FF2A85]/10 to-transparent',
-    primary: '#00F0FF',
-    secondary: '#FF2A85',
+    glow: 'from-[#A78BFA]/25 via-[#F43F5E]/10 to-transparent',
+    primary: '#A78BFA',
+    secondary: '#E2E8F0',
   },
   amber: {
-    glow: 'from-[#FF2A85]/20 via-[#00F0FF]/15 to-transparent',
-    primary: '#00F0FF',
-    secondary: '#FF2A85',
+    glow: 'from-[#F43F5E]/20 via-[#A78BFA]/15 to-transparent',
+    primary: '#C4B5FD',
+    secondary: '#F43F5E',
   },
 };
 
@@ -42,7 +42,7 @@ export function GameArtwork({
 
   if (imageUrl && !imgFailed) {
     return (
-      <div className={`relative overflow-hidden bg-slate-100 dark:bg-[#080712] select-none ${className}`}>
+      <div className={`relative overflow-hidden bg-[#09090D] select-none ${className}`}>
         <img
           src={imageUrl}
           alt={title}
@@ -56,7 +56,7 @@ export function GameArtwork({
 
   return (
     <div
-      className={`relative overflow-hidden bg-slate-100 dark:bg-[#080712] select-none ${className}`}
+      className={`relative overflow-hidden bg-[#09090D] select-none ${className}`}
       aria-hidden="true"
     >
       <div className={`absolute inset-0 bg-gradient-to-br ${palette.glow}`} />
@@ -64,7 +64,7 @@ export function GameArtwork({
         className="absolute inset-0 opacity-25"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(0,240,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,42,133,0.12) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(167,139,250,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,63,94,0.1) 1px, transparent 1px)',
           backgroundSize: '18px 18px',
         }}
       />
