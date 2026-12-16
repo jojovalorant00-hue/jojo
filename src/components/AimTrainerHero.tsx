@@ -45,7 +45,7 @@ export function AimTrainerHero() {
   };
 
   return (
-    <div className="pointer-events-none relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-xl border border-sky-200/85 dark:border-[#FF00FF]/35 bg-white/80 dark:bg-[#1C172B]/78 p-5 sm:p-6 neon-cyan-glow">
+    <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-xl border border-sky-200/85 dark:border-[#FF00FF]/35 bg-white/72 dark:bg-[#1C172B]/65 p-5 sm:p-6 neon-cyan-glow">
       <div
         className="pointer-events-none absolute inset-0 opacity-35"
         style={{

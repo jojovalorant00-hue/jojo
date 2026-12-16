@@ -11,7 +11,7 @@ import {
 } from './data/gamingData';
 import { GameArtwork } from './components/GameArtwork';
 import { AimTrainerHero } from './components/AimTrainerHero';
-import { ShinobiBackgroundStage } from './components/ShinobiBackgroundStage';
+import { VideoBackground } from './components/VideoBackground';
 import { GameModal } from './components/DetailModals';
 import { CrosshairCursor } from './components/CrosshairCursor';
 import { InteractiveBunny } from './components/InteractiveBunny';
@@ -38,6 +38,7 @@ export default function App() {
   const [activeGame, setActiveGame] = useState<GameEntry | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showLoader, setShowLoader] = useState(true);
+  const [videoActive, setVideoActive] = useState(false);
   const [starCount, setStarCount] = useState(0);
   const [starLoaded, setStarLoaded] = useState(false);
   const [hasStarred, setHasStarred] = useState<boolean>(() => {
@@ -126,7 +127,15 @@ export default function App() {
       id="top"
       className="relative flex min-h-screen flex-col overflow-x-clip bg-[#F4F5FA] dark:bg-[#0D031B] text-slate-900 dark:text-[#FFFFFF] arcade-grid-bg transition-colors duration-200"
     >
-      {showLoader && <LoadingScreen onComplete={() => setShowLoader(false)} />}
+      {showLoader && (
+        <LoadingScreen
+          onExitStart={() => setVideoActive(true)}
+          onComplete={() => {
+            setVideoActive(true);
+            setShowLoader(false);
+          }}
+        />
+      )}
 
       {/* Top Bar Contract: Brand wordmark (JOJO) — concise nav links — primary action + theme switch */}
       <header className="sticky top-0 z-40 h-16 shrink-0 border-b border-sky-200/80 dark:border-[#00FFFF]/25 bg-[#F4F5FA]/95 dark:bg-[#0D031B]/94">
@@ -258,16 +267,16 @@ export default function App() {
 
       {/* Main Content bounded cleanly between Navbar (<header>) and Footer (<footer>) */}
       <div className="relative flex-1">
-        {/* Sticky Semi-Transparent 3D Stage fitted cleanly below navbar and above footer */}
+        {/* Sticky Video Background preloaded during intro and shown after loading screen finishes */}
         <div className="sticky top-16 z-0 h-[calc(100dvh-4rem)] w-full overflow-hidden">
-          <ShinobiBackgroundStage />
+          <VideoBackground active={videoActive || !showLoader} />
         </div>
 
-        <main className="pointer-events-none relative z-10 -mt-[calc(100dvh-4rem)]">
-          {/* Split-Screen Hero matching original layout cleanly over the semi-transparent 3D model */}
+        <main className="relative z-10 -mt-[calc(100dvh-4rem)]">
+          {/* Split-Screen Hero matching original layout over the video background */}
           <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-8 sm:px-6 lg:px-10 lg:pt-8 lg:pb-10">
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-              <div className="pointer-events-none flex flex-col justify-between rounded-xl border border-pink-200/85 dark:border-[#00FFFF]/30 bg-white/80 dark:bg-[#1C172B]/78 p-6 sm:p-8 lg:p-10 neon-pink-glow lg:col-span-6">
+              <div className="flex flex-col justify-between rounded-xl border border-pink-200/85 dark:border-[#00FFFF]/30 bg-white/72 dark:bg-[#1C172B]/65 p-6 sm:p-8 lg:p-10 neon-pink-glow lg:col-span-6">
                 <div>
                   <p className="font-mono text-xs font-medium tracking-wide text-[#0369A1] dark:text-[#FF00FF]">
                     Personal Arcade · PC & Competitive
@@ -287,14 +296,14 @@ export default function App() {
                   <a
                     href="#games"
                     data-bunny-ledge="explore-games"
-                    className="pointer-events-auto inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-5 sm:px-6 py-2.5 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#33FFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#FF00FF]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#DB2777] dark:bg-[#00FFFF] px-5 sm:px-6 py-2.5 font-display text-xs font-bold text-white dark:text-[#0D031B] neon-pink-glow whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#BE185D] dark:hover:bg-[#33FFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7] dark:focus-visible:outline-[#FF00FF]"
                   >
                     Explore Games
                   </a>
                   <a
                     href="#gear"
                     data-bunny-ledge="view-setup"
-                    className="pointer-events-auto inline-flex min-h-[44px] items-center justify-center rounded-lg border border-sky-300 dark:border-[#FF00FF]/50 px-4 sm:px-5 py-2.5 font-display text-xs text-[#0369A1] dark:text-[#FF00FF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#FF00FF]/12"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-sky-300 dark:border-[#FF00FF]/50 px-4 sm:px-5 py-2.5 font-display text-xs text-[#0369A1] dark:text-[#FF00FF] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-sky-50 dark:hover:bg-[#FF00FF]/12"
                   >
                     View Setup
                   </a>
@@ -307,7 +316,7 @@ export default function App() {
             </div>
 
             {/* Full-Width 4-Column KPI Row below Hero Split */}
-            <div className="pointer-events-auto mt-5 grid grid-cols-2 divide-x divide-y divide-slate-200 dark:divide-white/15 overflow-hidden rounded-xl border border-sky-200 dark:border-[#FF00FF]/25 bg-white/88 dark:bg-[#1C172B]/84 sm:grid-cols-4 sm:divide-y-0">
+            <div className="mt-5 grid grid-cols-2 divide-x divide-y divide-slate-200 dark:divide-white/15 overflow-hidden rounded-xl border border-sky-200 dark:border-[#FF00FF]/25 bg-white/78 dark:bg-[#1C172B]/72 sm:grid-cols-4 sm:divide-y-0">
               {HERO_METRICS.map((metric, idx) => (
                 <div key={metric.label} className="px-4 py-4 sm:px-6">
                   <p className="text-xs text-slate-500 dark:text-[#C0C0C0]">{metric.label}</p>
@@ -352,7 +361,7 @@ export default function App() {
           {/* Section 1: Games Most Played */}
           <section
             id="games"
-            className="pointer-events-auto bg-[#F4F5FA]/78 dark:bg-[#0D031B]/74 py-14 lg:py-20"
+            className="bg-[#F4F5FA]/64 dark:bg-[#0D031B]/60 py-14 lg:py-20"
           >
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -435,7 +444,7 @@ export default function App() {
           {/* Section 2: Gear & Sensitivity */}
           <section
             id="gear"
-            className="pointer-events-auto border-t border-slate-200 dark:border-white/10 bg-[#EAEFF9]/86 dark:bg-[#140B26]/86 py-14 lg:py-20"
+            className="border-t border-slate-200 dark:border-white/10 bg-[#EAEFF9]/72 dark:bg-[#140B26]/68 py-14 lg:py-20"
           >
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -547,7 +556,7 @@ export default function App() {
           {/* Minimal Discord Strip */}
           <section
             id="discord"
-            className="pointer-events-auto border-t border-sky-200 dark:border-[#00FFFF]/25 bg-white/92 dark:bg-[#1C172B]/90 py-12"
+            className="border-t border-sky-200 dark:border-[#00FFFF]/25 bg-white/78 dark:bg-[#1C172B]/72 py-12"
           >
             <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-10">
               <div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 interface LoadingScreenProps {
+  onExitStart?: () => void;
   onComplete: () => void;
 }
 
@@ -80,20 +81,23 @@ function OrbitGameIcon({ id }: { id: OrbitGame['id'] }) {
 
 type ExitPhase = 'idle' | 'growing' | 'revealing';
 
-export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+export function LoadingScreen({ onExitStart, onComplete }: LoadingScreenProps) {
   const [phase, setPhase] = useState<ExitPhase>('idle');
   const [focused, setFocused] = useState(false);
   const [blurPx, setBlurPx] = useState(4);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const onExitStartRef = useRef(onExitStart);
   const onCompleteRef = useRef(onComplete);
   const exitingRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
+  onExitStartRef.current = onExitStart;
   onCompleteRef.current = onComplete;
 
   const triggerExit = () => {
     if (exitingRef.current) return;
     exitingRef.current = true;
+    onExitStartRef.current?.();
     setPhase('growing');
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
